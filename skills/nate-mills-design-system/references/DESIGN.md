@@ -207,6 +207,8 @@ focus:
   outline: "{structure.border-focus}"        # outline: var(--border-focus); never a box-shadow
   offset: "{structure.focus-ring-offset}"    # outline-offset: var(--focus-ring-offset)
 
+# These recipes describe the published classes (.btn, .card, .chip and the rest, listed under "Use the
+# published CSS" below). Use the class; never rebuild a component from its recipe.
 # Component recipes reference {token} names that resolve against the blocks above, so a value change
 # propagates automatically. A border with no shorthand of its own is the hairline width, 1px, plus a
 # colour token. Each variant is its own entry.

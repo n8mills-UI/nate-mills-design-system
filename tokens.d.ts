@@ -278,6 +278,8 @@ export interface DesignTokens {
   "ease-entrance": string;
   "ease-exit": string;
   "ease-emphasized": string;
+  "ease-settle": string;
+  "ease-in-out": string;
   "ease-spring": string;
   "ease-linear": string;
   "motion-reveal-rise": string;

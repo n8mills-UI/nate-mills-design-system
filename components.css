@@ -1226,14 +1226,15 @@ a.card:focus-visible { text-decoration: none; }
    and the "N/total" counter. Both colours are the ink of whatever band
    the carousel sits on (--color-text-primary), so the Kind words lime
    band, dark mode and the Theme lab themes need no re-map.
-   Dots: one per card, the current one stretched from 8px to 24px with
+   Dots: one per card, resting ones a hairline ring (2 Dec 2026), the
+   current one filled and stretched from 8px to 24px with
    the Glide motion (--duration-slow, --ease-emphasized, no overshoot).
    They are a picture of the position, aria-hidden like the rail they
    replace; a pointer may click one, and the arrows, the arrow keys and
    the polite live region ("Project 3 of 6") are the accessible route
    (WCAG 2.5.8's equivalent-control exception covers their size).
-   Arrows: 44px circles, a 12% tint of the ink (--alpha-300), Apple's
-   round paddles. Only the back arrow disables at the first card; the
+   Arrows: 44px outlined circles in the plus chip's look (2 Dec 2026),
+   which replaced the 12% ink tint. Only the back arrow disables at the first card; the
    forward one rewinds from the last (the engine in index.html).
    ============================================================ */
 .ds-carousel-nav {
@@ -1258,10 +1259,12 @@ a.card:focus-visible { text-decoration: none; }
   width: var(--space-200);
   height: var(--space-200);
   border-radius: var(--dot-radius);
-  /* The resting dot is the 3:1 dot grey (5.1:1 light, 7.7:1 dark, 3.5:1 on the ink band),
-     not 30% currentColor (2.0:1 light, 2.5:1 dark): WCAG 1.4.11 asks 3:1 for the parts that
-     show a control's state. Nathan's pick 8 Nov 2026, chat A11Y COMPONENTS. */
-  background: var(--color-dot-inactive);
+  /* WCAG 1.4.11 asks 3:1 for the parts that show a control's state (8 Nov 2026, chat A11Y COMPONENTS). */
+  background: transparent;
+  /* A hairline ring, not a filled dot: the lighter look Nathan picked 2 Dec 2026 (chat CAROUSEL
+     DOTS). The ring is the dot grey, the lightest grey that still holds 3:1 (5.0:1 light, 3.5:1
+     dark, 4.8:1 on the lime band). Drawn inset so the dot keeps its 8px box. */
+  box-shadow: inset 0 0 0 1px var(--color-dot-inactive);
   cursor: pointer;
   transition: width var(--duration-slow) var(--ease-emphasized),
               background-color var(--duration-slow) var(--ease-emphasized);
@@ -1275,6 +1278,7 @@ a.card:focus-visible { text-decoration: none; }
 .ds-carousel-nav__dot[data-on] {
   width: var(--space-500);
   background: currentColor;
+  box-shadow: none;
   cursor: default;
 }
 .ds-carousel-nav__pager {
@@ -1292,22 +1296,37 @@ a.card:focus-visible { text-decoration: none; }
   align-items: center;
   justify-content: center;
   padding: 0;
-  border: 0;
+  /* The Roles and Awards plus chip's look (.disclosure-toggle in sections.css), Nathan's pick
+     2 Dec 2026, chat CAROUSEL DOTS: a soft outline, a clear fill and a full-ink chevron. The edge
+     sits under 3:1 on purpose because the chevron names the control, as on .btn--secondary. */
+  border: 1px solid var(--color-border-strong);
   border-radius: var(--btn-radius);
-  background: color-mix(in srgb, currentColor calc(var(--alpha-300) * 100%), transparent);
+  background: transparent;
   color: inherit;
   cursor: pointer;
   transition: background-color var(--duration-fast) var(--ease-default),
+              border-color var(--duration-fast) var(--ease-default),
+              color var(--duration-fast) var(--ease-default),
               opacity var(--duration-fast) var(--ease-default),
               transform var(--duration-fast) var(--ease-default);
 }
-/* The tint deepens on hover, behind the capability gate so a tap on a
-   phone never leaves it latched. */
+/* Hover and keyboard focus invert to the accent pair, as the plus chip does: ink disc and lime
+   chevron in light, lime disc and ink chevron in dark. Hover sits behind the capability gate so
+   a tap on a phone never leaves it latched. */
 @media (hover: hover) {
-  .ds-carousel-nav__arrow:hover:not(:disabled) { background: color-mix(in srgb, currentColor calc(var(--alpha-400) * 100%), transparent); }
+  .ds-carousel-nav__arrow:hover:not(:disabled) {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+  [data-theme="light"] .ds-carousel-nav__arrow:hover:not(:disabled) { color: var(--brand-primary); }
 }
+[data-theme="light"] .ds-carousel-nav__arrow:focus-visible { color: var(--brand-primary); }
 .ds-carousel-nav__arrow:active:not(:disabled) { transform: scale(0.94); }
 .ds-carousel-nav__arrow:focus-visible {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
   outline: var(--border-focus);
   outline-offset: var(--focus-ring-offset);
 }
@@ -1537,7 +1556,7 @@ body[data-footer-near] .edge-fade { opacity: 0; }
    contrast recipe, with our tokens for colour. Its test page passed all 12 manual checks:
    https://designsystem.digital.gov/components/range-slider/accessibility-tests/
    Role for role: USWDS's pale track and thumb are --color-surface, their 2px dark edge is
-   --color-dot-inactive (5.1:1 light, 7.7:1 dark; WCAG 1.4.11 asks 3:1), its focus blue is
+   --color-dot-inactive (5.0:1 light, 3.5:1 dark; WCAG 1.4.11 asks 3:1), its focus blue is
    --color-focus-ring. The 16px track, 20px thumb, 2px edges and the thumb's -4px offset are
    USWDS's own numbers (lint-ok: they centre the thumb on the track). Ours, beyond the source:
    the accent fill left of the thumb (--range-pct), the 44px input height (touch target) and

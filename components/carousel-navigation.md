@@ -58,9 +58,9 @@ Default variant: No class: the nav below the cards.
 
 | State | What changes | Tokens |
 |---|---|---|
-| `default` | A 44px round arrow filled with a 12% tint of the text colour; dots 8px wide in the dot grey, which holds 3:1 in both themes. The current dot (`data-on`) stretches to 24px and fills with the text colour, on the Glide motion. | `--touch-target-min`, `--btn-radius`, `--alpha-300`, `--color-dot-inactive`, `--color-text-primary`, `--duration-slow`, `--ease-emphasized` |
-| `hover` | The arrow tint deepens to 18%, on pointer devices only. | `--alpha-400` |
-| `focus-visible` | The system ring around the arrow. | `--border-focus`, `--focus-ring-offset` |
+| `default` | A 44px round arrow with a soft grey outline, a clear fill and a full-colour chevron, the plus chip's look; dots 8px wide, drawn as a 1px ring in the dot grey, which holds 3:1 in both themes. The current dot (`data-on`) stretches to 24px and fills with the text colour, on the Glide motion. | `--touch-target-min`, `--btn-radius`, `--color-border-strong`, `--color-dot-inactive`, `--color-text-primary`, `--duration-slow`, `--ease-emphasized` |
+| `hover` | The arrow fills with the accent and its chevron flips to the contrast colour, on pointer devices only. | `--color-accent`, `--color-on-accent`, `--brand-primary` |
+| `focus-visible` | The arrow fills as on hover, with the system ring around it. | `--color-accent`, `--color-on-accent`, `--border-focus`, `--focus-ring-offset` |
 | `active` | The arrow shrinks a little under the finger. | None |
 | `disabled` | The backward arrow at the first card dims and stops taking clicks; it stays visible. | `--opacity-disabled` |
 
@@ -148,7 +148,7 @@ carousel-nav:
 | `.ds-carousel-nav__dots` | element | the row of dots | `--space-100` |
 | `.ds-carousel-nav__dot` | element | one per card; data-on stretches the current one | `--color-dot-inactive`, `--dot-radius`, `--duration-slow`, `--ease-emphasized`, `--space-200`, `--space-50`, `--space-500` |
 | `.ds-carousel-nav__pager` | element | groups the prev / next arrows | `--space-300` |
-| `.ds-carousel-nav__arrow` | element | 44px round prev / next | `--alpha-300`, `--alpha-400`, `--border-focus`, `--btn-radius`, `--duration-fast`, `--ease-default`, `--focus-ring-offset`, `--opacity-disabled`, `--size-xl`, `--touch-target-min` |
+| `.ds-carousel-nav__arrow` | element | 44px round prev / next | `--border-focus`, `--brand-primary`, `--btn-radius`, `--color-accent`, `--color-border-strong`, `--color-on-accent`, `--duration-fast`, `--ease-default`, `--focus-ring-offset`, `--opacity-disabled`, `--size-xl`, `--touch-target-min` |
 | `.ds-carousel--strip` | modifier | wide-screen strip that bleeds to the page edge | `--border-focus`, `--space-100`, `--space-300`, `--space-400`, `--space-500`, `--space-600`, `--strip-across`, `--strip-edge`, `--strip-gap`, `--strip-gaps` |
 
 ## Tokens
@@ -163,7 +163,11 @@ Every token the classes above read, as data from tokens.json: write `var(--name)
 | `--strip-gap` | Component | `16px`, from `--space-400` | The space between cards in a carousel strip. |
 | `--strip-gaps` | Component | `1` | How many gaps sit inside the strip's view, so card widths come out exact. Pairs with --strip-across. |
 | `--border-focus` | Semantic | `2px solid var(--color-focus-ring)` | 2px focus outline; reads --color-focus-ring (ink on light, lime on dark). The keyboard-focus indicator, never removed without a replacement. |
-| `--color-dot-inactive` | Semantic | `#67676f`; dark `#a1a1aa`, from `--neutral-600` | Was the unfilled half of the carousel position indicator. Solid theme-aware grey: clears the SC 1.4.11 3:1 floor on light surfaces; dark themes override to neutral-500. |
+| `--brand-primary` | Semantic | `#d2ff37`, from `--lime-500` | The brand lime, scarce on purpose: the primary button fill, brand outlines, focus rings on dark surfaces and status dots. Never body text on a light surface. |
+| `--color-accent` | Semantic | `#1c1c1f`; dark `#d2ff37`, from `--neutral-850` | The single theme-aware interactive role: ink on light, brand lime on dark. Active and selected states. |
+| `--color-border-strong` | Semantic | `#d4d4d8`; dark `#3f3f46`, from `--neutral-400` | Heavier border for edges that must read past a hairline (secondary-button outlines). |
+| `--color-dot-inactive` | Semantic | `#67676f`, from `--neutral-600` | The ring of a resting carousel dot (.ds-carousel-nav__dot) and the edge of the .uw-range slider. Solid theme-aware grey, the lightest that clears the SC 1.4.11 3:1 floor: 5.0:1 on the light page; dark keeps neutral-600 too (3.5:1). |
+| `--color-on-accent` | Semantic | `#ffffff`; dark `#0a0a0b`, from `--neutral-0` | Text or icons sitting on an accent fill; the contrast pair of color.accent. |
 | `--color-text-primary` | Semantic | `#0a0a0b`; dark `#f4f4f5`, from `--neutral-950` | Default reading text. Near-black on light, near-white on dark. |
 | `--dot-radius` | Semantic | `999px`, from `--radius-full` | Circle geometry: dots, markers, slider thumbs, and drawn circles (the brand period, status dots, touch-target rings). Full by definition: a re-theme that softens buttons leaves a dot round, and the theme lab's corner tier squares it only when the whole system goes sharp (0 at sharp, full at soft and round). |
 | `--duration-fast` | Semantic | `150ms` | Hover, focus, and micro state feedback. |
@@ -181,8 +185,6 @@ Every token the classes above read, as data from tokens.json: write `var(--name)
 | `--space-500` | Semantic | `24px` | Medium break. Group separation inside a section; the standard card-padding tier (--card-pad-standard). |
 | `--space-600` | Semantic | `32px` | Large gap. Between subsections and card to card; the spacious card-padding tier (--card-pad-spacious). |
 | `--touch-target-min` | Semantic | `44px` | Minimum size of a tappable control such as a button or icon button (44px, WCAG 2.5.5). The AA floor for small carousel dots is touch-target-dot (24px). |
-| `--alpha-300` | Primitive | `0.12` | Soft: the workhorse divider and tint step, the biggest cluster in the audit (17 uses at exactly 0.12). Absorbed 0.14 and 0.16. |
-| `--alpha-400` | Primitive | `0.18` | Medium: hover tints and strong dividers; the same weight as color.on-ink-hover. Absorbed 0.2 and 0.22. |
 
 ## Source
 

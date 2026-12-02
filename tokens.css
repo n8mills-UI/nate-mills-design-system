@@ -462,7 +462,7 @@
   --color-accent-emphasis: var(--lime-500);
   --color-text-muted-emphasis: var(--brand-primary);
   --color-text-emphasis: var(--brand-primary);
-  --color-dot-inactive: var(--neutral-500);
+  --color-dot-inactive: var(--neutral-600);
   --glass-tint: rgb(var(--brand-ink-rgb) / 0.5);
   --glass-tint-scrolled: rgb(var(--brand-ink-rgb) / 0.7);
   --glass-tint-strong: rgb(var(--brand-ink-rgb) / 0.9);
@@ -530,7 +530,7 @@
     --color-accent-emphasis: var(--lime-500);
     --color-text-muted-emphasis: var(--brand-primary);
     --color-text-emphasis: var(--brand-primary);
-    --color-dot-inactive: var(--neutral-500);
+    --color-dot-inactive: var(--neutral-600);
     --glass-tint: rgb(var(--brand-ink-rgb) / 0.5);
     --glass-tint-scrolled: rgb(var(--brand-ink-rgb) / 0.7);
     --glass-tint-strong: rgb(var(--brand-ink-rgb) / 0.9);

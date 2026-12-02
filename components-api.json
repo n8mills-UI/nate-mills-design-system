@@ -1158,7 +1158,10 @@
             ".ds-carousel-nav__arrow:focus-visible",
             ".ds-carousel-nav__arrow:disabled"
           ],
-          "contexts": [],
+          "contexts": [
+            "[data-theme=\"light\"] .ds-carousel-nav__arrow:hover:not(:disabled)",
+            "[data-theme=\"light\"] .ds-carousel-nav__arrow:focus-visible"
+          ],
           "descendants": [
             ".ds-carousel-nav__arrow i",
             ".ds-carousel-nav__arrow svg"
@@ -1171,10 +1174,12 @@
           ],
           "parts": [],
           "reads": [
-            "--alpha-300",
-            "--alpha-400",
             "--border-focus",
+            "--brand-primary",
             "--btn-radius",
+            "--color-accent",
+            "--color-border-strong",
+            "--color-on-accent",
             "--duration-fast",
             "--ease-default",
             "--focus-ring-offset",

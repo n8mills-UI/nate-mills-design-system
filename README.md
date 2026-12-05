@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/n8mills-UI/nate-mills-design-system/main/assets/header-banner-dark.png">
-  <img src="https://raw.githubusercontent.com/n8mills-UI/nate-mills-design-system/main/assets/header-banner-light.png" alt="The system that built this portfolio. Authored once as DTCG tokens, generated to CSS, audited to WCAG 2.2 AA. A tablet, phone and watch show the design system's token cards." width="860">
+  <img src="https://raw.githubusercontent.com/n8mills-UI/nate-mills-design-system/main/assets/header-banner-light.png" alt="The system that built my portfolio, natemills.me. Authored once as DTCG tokens, generated to CSS, audited to WCAG 2.2 AA. A tablet, phone and watch show the design system's token cards." width="860">
 </picture>
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-d2ff37?style=flat-square&labelColor=1c1c1f)](./LICENSE)

@@ -6,6 +6,14 @@
 
 Most pages are one topic of [DESIGN.md](../DESIGN.md), the whole brand contract in one file. Three are built from data: Tokens from tokens.json, and Accessibility and How rules are checked from the [component pages](../COMPONENTS.md). The token source: [tokens.json](https://raw.githubusercontent.com/n8mills-UI/nate-mills-design-system/main/tokens.json).
 
+<p>
+<a href="color.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/page-colour-dark.png"><img src="../assets/page-colour-light.png" alt="Colour, with the colour section card from natemills.me" width="420"></picture></a>
+<a href="typography.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/page-type-dark.png"><img src="../assets/page-type-light.png" alt="Typography, with the type section card from natemills.me" width="420"></picture></a>
+<a href="layout.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/page-layout-dark.png"><img src="../assets/page-layout-light.png" alt="Layout, with the layout section card from natemills.me" width="420"></picture></a>
+<a href="depth-and-radius.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/page-edges-dark.png"><img src="../assets/page-edges-light.png" alt="Depth and radius, with the edges section card from natemills.me" width="420"></picture></a>
+<a href="../COMPONENTS.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/page-components-dark.png"><img src="../assets/page-components-light.png" alt="Components, with the components section card from natemills.me" width="420"></picture></a>
+</p>
+
 ## Every foundation
 
 | Page | What it covers |

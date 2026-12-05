@@ -108,6 +108,7 @@ export interface DesignTokens {
   "color-text-tertiary": string;
   "color-border": string;
   "color-border-strong": string;
+  "color-border-control": string;
   "color-border-brand": string;
   "color-border-hover": string;
   "color-accent": string;

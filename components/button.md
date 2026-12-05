@@ -219,7 +219,7 @@ Every token the classes above read, as data from tokens.json: write `var(--name)
 | `--btn-glyph` | Component | `1rem`, from `--size-base` | Lucide glyph size inside a default button. |
 | `--btn-glyph-lg` | Component | `1.125rem`, from `--size-lg` | Lucide glyph size inside a --lg button. |
 | `--btn-glyph-sm` | Component | `0.875rem`, from `--size-sm` | Lucide glyph size inside a --sm button. |
-| `--btn-icon-border` | Component | `#e4e4e7`; dark `#d4d4d8`, from `--btn-secondary-border` | Icon button border. Aliases secondary-border: the icon button is the secondary button without text, so its chrome reads the secondary's tokens and cannot drift. |
+| `--btn-icon-border` | Component | `#a1a1aa`; dark `#d4d4d8`, from `--btn-secondary-border` | Icon button border. Aliases secondary-border: the icon button is the secondary button without text, so its chrome reads the secondary's tokens and cannot drift. |
 | `--btn-icon-fg` | Component | `#0a0a0b`; dark `#f4f4f5`, from `--btn-secondary-fg` | Icon button glyph at rest. Aliases secondary-fg: the icon button is the secondary button without text, so the two must not drift; before this it pointed at text-secondary and the grey read dim next to a secondary label wherever the two sat in one row (hero CTA row at ultrawide, where the icon buttons grow labels). |
 | `--btn-lg` | Component | `52px` | Hero CTAs and primary conversion actions. |
 | `--btn-md` | Component | `44px`, from `--touch-target-min` | Default. Most CTAs. |
@@ -231,7 +231,7 @@ Every token the classes above read, as data from tokens.json: write `var(--name)
 | `--btn-primary-fg` | Component | `#1c1c1f`, from `--brand-ink` | Primary button label and glyph. |
 | `--btn-primary-fg-hover` | Component | `#d2ff37`, from `--brand-primary` | Primary button label on hover/focus (inverts to lime). |
 | `--btn-radius` | Component | `999px`, from `--radius-full` | Button corner radius; full pill. |
-| `--btn-secondary-border` | Component | `#e4e4e7`; dark `#d4d4d8`, from `--color-border` | Secondary button outline at rest: the border grey, a soft edge rather than a frame; dark mode takes the stronger grey (darkTheme). The label names the control, so the outline needs no 3:1 (W3C Understanding SC 1.4.11), and hover, focus and press fill lime. |
+| `--btn-secondary-border` | Component | `#a1a1aa`; dark `#d4d4d8`, from `--color-border-control` | Secondary button outline at rest: the control border grey, neutral 500 in light so it reads on glass as well as on white; dark mode takes the stronger grey (darkTheme). The label names the control, so the outline needs no 3:1 (W3C Understanding SC 1.4.11), and hover, focus and press fill lime. |
 | `--btn-secondary-fg` | Component | `#0a0a0b`; dark `#f4f4f5`, from `--color-text-primary` | Secondary button label (transparent fill). |
 | `--btn-sm` | Component | `32px` | Compact: dense cards, toolbars, filters. Clears the WCAG 2.5.8 AA 24px target minimum. |
 | `--btn-transition` | Component | `background var(--duration-fast) var(--ease-default), border-color var(--duration-fast) var(--ease-default), color var(--duration-fast) var(--ease-default), transform var(--duration-fast) var(--ease-default)` | CSS composite: the button's hover/focus transition across its four animated properties. Reads var(--duration-fast)/var(--ease-default) directly so it follows a motion re-point (same pattern as --gradient; DTCG forbids embedded aliases inside string values). |

@@ -2,6 +2,11 @@
 
 # Colour
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/page-colour-dark.png">
+  <img src="../assets/page-colour-light.png" alt="Colour, with the colour section card from natemills.me" width="860">
+</picture>
+
 > The colour roles and every resolved colour value, in both themes.
 
 Part of the [Nate Mills Design System](../README.md): this page is a section of [DESIGN.md](../DESIGN.md), the whole brand contract in one file. Every token with its purpose: [Tokens](tokens.md). All foundations: [Foundations](README.md).

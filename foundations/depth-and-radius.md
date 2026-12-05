@@ -2,6 +2,11 @@
 
 # Depth and radius
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/page-edges-dark.png">
+  <img src="../assets/page-edges-light.png" alt="Depth and radius, with the edges section card from natemills.me" width="860">
+</picture>
+
 > Depth from the surface ladder and hairline borders, never shadows; the corner radius scale.
 
 Part of the [Nate Mills Design System](../README.md): this page is a section of [DESIGN.md](../DESIGN.md), the whole brand contract in one file. Every token with its purpose: [Tokens](tokens.md). All foundations: [Foundations](README.md).

@@ -2,6 +2,11 @@
 
 # Components
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/page-components-dark.png">
+  <img src="assets/page-components-light.png" alt="Components, with the components section card from natemills.me" width="860">
+</picture>
+
 > Every component in the Nate Mills Design System: 11 components, 47 classes. This list and the helper classes under it are the whole inventory; anything not on them is not part of the system.
 
 The system is a CSS class API, not a JavaScript component library: each component is a set of classes on plain HTML, and its props are those classes and attributes. Link the stylesheets as [Getting started](foundations/getting-started.md) shows. The same facts as data: [nate-mills-design-system.dsds.yaml](https://raw.githubusercontent.com/n8mills-UI/nate-mills-design-system/main/nate-mills-design-system.dsds.yaml), one Design System Doc Spec 0.20.0 document with every component and token, and [components-api.json](https://raw.githubusercontent.com/n8mills-UI/nate-mills-design-system/main/components-api.json), the class API.

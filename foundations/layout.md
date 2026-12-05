@@ -2,6 +2,11 @@
 
 # Layout and spacing
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/page-layout-dark.png">
+  <img src="../assets/page-layout-light.png" alt="Layout, with the layout section card from natemills.me" width="860">
+</picture>
+
 > The layout principles and the spacing scale.
 
 Part of the [Nate Mills Design System](../README.md): this page is a section of [DESIGN.md](../DESIGN.md), the whole brand contract in one file. Every token with its purpose: [Tokens](tokens.md). All foundations: [Foundations](README.md).

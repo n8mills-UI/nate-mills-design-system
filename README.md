@@ -1,6 +1,9 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/n8mills-UI/nate-mills-design-system/main/assets/header-banner.png" alt="Nate Mills Design System. Authored once as DTCG tokens, generated to CSS, audited to WCAG 2.2 AA." width="860">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/n8mills-UI/nate-mills-design-system/main/assets/header-banner-dark.png">
+  <img src="https://raw.githubusercontent.com/n8mills-UI/nate-mills-design-system/main/assets/header-banner-light.png" alt="The system that built this portfolio. Authored once as DTCG tokens, generated to CSS, audited to WCAG 2.2 AA. A tablet, phone and watch show the design system's token cards." width="860">
+</picture>
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-d2ff37?style=flat-square&labelColor=1c1c1f)](./LICENSE)
 [![Design Tokens: DTCG](https://img.shields.io/badge/Design_Tokens-DTCG-d2ff37?style=flat-square&labelColor=1c1c1f)](https://www.designtokens.org/)
@@ -50,12 +53,12 @@ It only flows one way: components read semantics, semantics read primitives, and
 
 <div align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/n8mills-UI/nate-mills-design-system/main/assets/bento-foundations-dark.png">
-  <img src="https://raw.githubusercontent.com/n8mills-UI/nate-mills-design-system/main/assets/bento-foundations-lime.png" alt="The design system foundations in one view: the lime and neutral colour ramps with their stop numbers, the Anton display specimen, the Work Sans and JetBrains Mono faces, and the spacing scale drawn at true width" width="860">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/n8mills-UI/nate-mills-design-system/main/assets/whats-inside-dark.png">
+  <img src="https://raw.githubusercontent.com/n8mills-UI/nate-mills-design-system/main/assets/whats-inside-light.png" alt="The nine sections of the design system as cards from natemills.me: colour, type, icons, space, edges, motion, layout, glass and components" width="860">
 </picture>
 </div>
 
-Colour, type, and spacing, all generated from `tokens.json`. Display type is Anton, set large and tight; Work Sans carries body copy and controls; and JetBrains Mono is for labels and numbers, with the slashed zero the system insists on.
+Nine sections, each walked through in the [live view](https://natemills.me/#uth-colour), all generated from `tokens.json`. Display type is Anton, set large and tight; Work Sans carries body copy and controls; and JetBrains Mono is for labels and numbers, with the slashed zero the system insists on.
 
 ## Accessibility is built into the tokens
 

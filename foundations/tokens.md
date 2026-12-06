@@ -73,7 +73,7 @@ Size, weight, line height and tracking for the named styles on the Typography pa
 | `--line-display` | Display-grade headings (--text-h1, section h2s). Big text wants the tightest leading. | `1.05` | `line.display` |
 | `--display-tight` | Display tracking. Pairs with every heading above card size, the hero included. | `-0.0176em` | `display.tight` |
 | `--display-section` | Section headings (every section h2). .section-title consumes this; the About headings are a documented exception in sections.css (Hi, I'm Nate opens the section and fills its column; the headline over the story fills its column and stays under 85% of it). | `clamp(min(4.25rem, 19vw), 8.7vw, 7.5rem)` | `display.section` |
-| `--weight-extrabold` | Five distinct weights. The body face loads 400 to 800 as one variable file; the display face ships a single 400, so font-synthesis is off site-wide. | `800` | `weight.extrabold` |
+| `--weight-extrabold` | 800. Headings and big numbers, the heaviest weight on the site. | `800` | `weight.extrabold` |
 | `--text-h1` | The base display size every other heading size is derived from. | `clamp(2.125rem, 5.8vw, 4.5rem)` | `text.h1` |
 | `--text-h2` | Card titles, intro lines, sub-headings inside section bodies. | `clamp(1.375rem, 4vw, 2rem)` | `text.h2` |
 | `--line-heading` | Card titles and section sub-headings (--text-h2, UTH section heads). | `1.15` | `line.heading` |

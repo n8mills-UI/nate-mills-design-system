@@ -153,7 +153,7 @@ Every token the classes above read, as data from tokens.json: write `var(--name)
 | `--text-body` | Semantic | `1rem`, from `--size-base` | Paragraphs, lists, default reading text, card body copy. |
 | `--text-label` | Semantic | `0.6875rem`, from `--size-2xs` | Uppercase mono labels, eyebrows, stat labels, badges. |
 | `--tracking-eyebrow` | Semantic | `0.18em` | Wide tracking for uppercase eyebrows. |
-| `--weight-extrabold` | Semantic | `800` | Five distinct weights. The body face loads 400 to 800 as one variable file; the display face ships a single 400, so font-synthesis is off site-wide. |
+| `--weight-extrabold` | Semantic | `800` | 800. Headings and big numbers, the heaviest weight on the site. |
 | `--weight-semibold` | Semantic | `600` | 600. The workhorse emphasis: buttons, subheads, labels. |
 
 ## Source

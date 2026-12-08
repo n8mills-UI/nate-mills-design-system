@@ -12,7 +12,7 @@ Each rule carries its reason, so a rule whose reason no longer holds can be argu
 inherited. A rule that rests on a house choice rather than a standard says so.
 
 Do:
-- Do keep the lime scarce. If two primary buttons would appear in one viewport, make one secondary.
+- Do keep the lime scarce. A viewport MUST NOT show two primary buttons; make one secondary.
   Because: lime is the accent, never the wallpaper; the page stands against portfolios that scatter
   colour, and an accent used everywhere stops marking anything.
 - Do build hierarchy from weight and scale. Because: the other lever, opacity, quietly drops text

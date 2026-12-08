@@ -119,10 +119,10 @@ Automated checks run on natemills.me before every publish; the scripts live in t
 
 ## Look
 
-- **Carousel nav** sits below the cards: dots bottom left, two round arrows bottom right, with no
-  progress bar and no count. One dot per card, 8px in `{colors.text-primary}` at 30% alpha; the
-  current one fills and stretches to 24px. The arrows are `{structure.touch-target-min}` circles in
-  `{colors.text-primary}` at 12% alpha.
+- **Carousel nav** sits below the cards: dots bottom left, two round arrows bottom right, and it MUST
+  NOT add a progress bar or a count. One dot per card, an 8px hairline ring; the current one fills
+  with `{colors.text-primary}` and stretches to 24px. The arrows are `{structure.touch-target-min}`
+  circles with a 1px `{colors.border-strong}` outline that fill `{colors.accent}` on hover and focus.
 
 Values in braces, such as `{colors.border}`, are named on the foundation pages, starting with [Colour](../foundations/color.md); every token with its purpose is on [Tokens](../foundations/tokens.md).
 
@@ -132,9 +132,9 @@ The recipe from [DESIGN.md](../DESIGN.md), one entry per state. Names in braces 
 
 ```yaml
 carousel-nav:
-  layout: "dots bottom left, two round arrows bottom right, below the cards; no progress bar and no count"
-  dots: "8px {colors.text-primary} dots at 30% alpha; the current one fills and stretches to 24px over {motion.duration-slow}"
-  arrows: "{structure.touch-target-min} circles, {colors.text-primary} at 12% alpha (18% on hover), a 24px chevron"
+  layout: "dots bottom left, two round arrows bottom right, below the cards; MUST NOT add a progress bar or a count"
+  dots: "8px hairline rings in a grey that holds 3:1; the current one fills with {colors.text-primary} and stretches to 24px over {motion.duration-slow}"
+  arrows: "{structure.touch-target-min} circles, transparent with a 1px {colors.border-strong} outline and a 24px chevron; hover and keyboard focus fill {colors.accent} (an ink disc with a lime chevron in light, a lime disc with an ink chevron in dark)"
   strip: "from 768px .ds-carousel--strip bleeds the track to the page edge; put .ds-carousel and data-ds-carousel on the same track and set --strip-across and --strip-gaps on the track"
   onDarkSlab: "re-map --color-text-primary on that band; the dots and arrows paint from it"
 ```

@@ -67,6 +67,7 @@ Options that must not be used together. Each names the props above.
 | Combination | Level | Why |
 |---|---|---|
 | `.tabs--lg` with `.tabs--compact` | MUST NOT | A row takes one size. |
+| `.tabs` with no size | MUST NOT | The base class has no tab look of its own. |
 | `.tab` on an `<a>` that loads another page | MUST NOT | Tabs swap panels in place; moving to another page is a Link. |
 | `.tabs` holding carousel slide pickers | MUST NOT | A carousel picker is a group of buttons (Carousel navigation). |
 
@@ -87,6 +88,7 @@ The published CSS draws the tabs; the behaviour comes from the script that drive
 | MUST | Mark the row `role="tablist"` with an `aria-label`, each tab `role="tab"` with `aria-selected`, and each panel `role="tabpanel"`. | [Automated: Tab walk: keyboard](../foundations/checks.md#tab-walk-keyboard) |
 | MUST | Keep one Tab stop on the row and move between tabs with the arrow keys. | [Automated: Tab walk: keyboard](../foundations/checks.md#tab-walk-keyboard) |
 | MUST | Make each tab a `<button type="button">`. | [Automated: Component-rules lint](../foundations/checks.md#component-rules-lint) |
+| MUST | Put one size, `.tabs--lg` or `.tabs--compact`, on every `.tabs` row. | [Automated: Component-rules lint](../foundations/checks.md#component-rules-lint) |
 | MUST NOT | Use tabs to pick a carousel slide or switch a view mode. | [Manual: Tabs review](../foundations/checks.md#tabs-review) |
 
 Automated checks run on natemills.me before every publish; the scripts live in the private source repository.
@@ -106,7 +108,7 @@ Automated checks run on natemills.me before every publish; the scripts live in t
 
 | Class | Kind | What it does | Tokens it reads |
 |---|---|---|---|
-| `.tabs` | base | the row; role="tablist" | None |
+| `.tabs` | base | the row; role="tablist"; always pair it with a size below | None |
 | `.tabs--lg` | modifier | display-face tabs that head a whole view | `--font-display`, `--size-lg`, `--space-200`, `--space-400`, `--weight-semibold` |
 | `.tabs--compact` | modifier | mono caption tabs inside a card, each with its own underline | `--color-accent`, `--font-mono`, `--space-200`, `--space-400`, `--tab-compact-min-h`, `--text-caption` |
 | `.tab` | base | one tab: a <button type="button" role="tab"> | `--border-focus`, `--color-accent`, `--color-text-primary`, `--color-text-tertiary`, `--duration-fast`, `--ease-default`, `--focus-ring-offset`, `--font-display`, `--font-mono`, `--radius-sm`, `--size-lg`, `--space-200`, `--space-400`, `--tab-compact-min-h`, `--text-caption`, `--weight-semibold` |

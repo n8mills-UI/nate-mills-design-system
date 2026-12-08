@@ -133,7 +133,7 @@ link:
   textColor: "{colors.link}"
   decoration: "underline"
   hover: "{colors.link-hover}"
-  external: "opens a new tab, rel set, trailing up-right arrow glyph plus a screen-reader cue"
+  external: "MUST open a new tab, set rel, and carry a trailing up-right arrow glyph plus a screen-reader cue"
 ```
 
 ## Classes

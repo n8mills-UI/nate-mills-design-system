@@ -17,6 +17,8 @@ Part of the [Nate Mills Design System](../README.md). The system is authored to 
 | MUST | Keep the label and glyph readable on hover, focus and press: 4.5:1 for text, 3:1 for an icon. | [Automated: State-contrast gate](checks.md#state-contrast-gate) |
 | MUST | Give every `.btn--icon` an `aria-label`. | [Automated: axe accessibility scan](checks.md#axe-accessibility-scan) |
 | MUST | Give a button that leaves the site `target="_blank"`, `rel="noopener noreferrer"`, a trailing `arrow-up-right` glyph and an "opens in a new tab" cue. | [Automated: External-link lint](checks.md#external-link-lint) |
+| MUST NOT | Put two variants or two sizes on one `.btn`. | [Automated: Component-rules lint](checks.md#component-rules-lint) |
+| MUST | Disable a link by removing its `href` and adding `role="link"` and `aria-disabled="true"`; a class alone cannot stop Enter. | [Automated: Component-rules lint](checks.md#component-rules-lint) |
 | MUST NOT | Put `.btn--primary` on a lime surface. | [Manual: Lime-surface review](checks.md#lime-surface-review) |
 
 ### [Card](../components/card.md)
@@ -76,6 +78,7 @@ Part of the [Nate Mills Design System](../README.md). The system is authored to 
 | MUST | Mark the row `role="tablist"` with an `aria-label`, each tab `role="tab"` with `aria-selected`, and each panel `role="tabpanel"`. | [Automated: Tab walk: keyboard](checks.md#tab-walk-keyboard) |
 | MUST | Keep one Tab stop on the row and move between tabs with the arrow keys. | [Automated: Tab walk: keyboard](checks.md#tab-walk-keyboard) |
 | MUST | Make each tab a `<button type="button">`. | [Automated: Component-rules lint](checks.md#component-rules-lint) |
+| MUST | Put one size, `.tabs--lg` or `.tabs--compact`, on every `.tabs` row. | [Automated: Component-rules lint](checks.md#component-rules-lint) |
 | MUST NOT | Use tabs to pick a carousel slide or switch a view mode. | [Manual: Tabs review](checks.md#tabs-review) |
 
 ### [Carousel navigation](../components/carousel-navigation.md)

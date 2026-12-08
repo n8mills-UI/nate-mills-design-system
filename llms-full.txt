@@ -370,7 +370,9 @@ motion:
 # elevation" below). The focus ring is the one ring-shaped value, and it is an outline, not a step.
 focus:
   outline: "{structure.border-focus}"        # outline: var(--border-focus); never a box-shadow
-  offset: "{structure.focus-ring-offset}"    # outline-offset: var(--focus-ring-offset)
+  offset: "{structure.focus-ring-offset}"    # outline-offset: var(--focus-ring-offset), outside the control
+  inset: "tabs and a scrolling carousel track draw the ring inside (2px, 4px) so a clipped row never shaves it"
+  sliderThumb: "the range slider keeps the outline on the input and adds a 2px ring on its thumb"
 
 # These recipes describe the published classes (.btn, .card, .chip and the rest, listed under "Use the
 # published CSS" below). Use the class; never rebuild a component from its recipe.
@@ -379,12 +381,12 @@ focus:
 # colour token. Each variant is its own entry.
 components:
   nav:
-    background: "transparent (frosted glass pill once scrolled)"
-    textColor: "{colors.text-tertiary}"
-    typography: "{typography.label}"
-    activeTextColor: "{colors.text-primary}"
-    activeUnderline: "1px, {colors.accent} (ink on light, lime on dark)"
-    note: "State reads from underline shape PLUS colour, never colour alone."
+    background: "transparent (frosted glass once scrolled)"
+    textColor: "{colors.text-secondary} (a lighter on-ink grey in dark)"
+    typography: "{typography.families.body}, weight 500, sentence case (not the mono label)"
+    activeTextColor: "{colors.text-primary} at weight 600; no underline"
+    hover: "a soft grey {rounded.lg} pill behind the link, the same on keyboard focus"
+    note: "The current link reads from weight PLUS ink, never colour alone, and carries aria-current=\"location\"."
   hero-headline:
     typography: "{typography.hero}"
     textColor: "{colors.text-primary}"
@@ -428,9 +430,9 @@ components:
     textColor: "{colors.on-ink-primary}"
     border: "1px solid {colors.on-ink-border}"
   carousel-nav:
-    layout: "dots bottom left, two round arrows bottom right, below the cards; no progress bar and no count"
-    dots: "8px {colors.text-primary} dots at 30% alpha; the current one fills and stretches to 24px over {motion.duration-slow}"
-    arrows: "{structure.touch-target-min} circles, {colors.text-primary} at 12% alpha (18% on hover), a 24px chevron"
+    layout: "dots bottom left, two round arrows bottom right, below the cards; MUST NOT add a progress bar or a count"
+    dots: "8px hairline rings in a grey that holds 3:1; the current one fills with {colors.text-primary} and stretches to 24px over {motion.duration-slow}"
+    arrows: "{structure.touch-target-min} circles, transparent with a 1px {colors.border-strong} outline and a 24px chevron; hover and keyboard focus fill {colors.accent} (an ink disc with a lime chevron in light, a lime disc with an ink chevron in dark)"
     strip: "from 768px .ds-carousel--strip bleeds the track to the page edge; put .ds-carousel and data-ds-carousel on the same track and set --strip-across and --strip-gaps on the track"
     onDarkSlab: "re-map --color-text-primary on that band; the dots and arrows paint from it"
   badge:
@@ -456,7 +458,7 @@ components:
     textColor: "{colors.link}"
     decoration: "underline"
     hover: "{colors.link-hover}"
-    external: "opens a new tab, rel set, trailing up-right arrow glyph plus a screen-reader cue"
+    external: "MUST open a new tab, set rel, and carry a trailing up-right arrow glyph plus a screen-reader cue"
 ---
 
 # Nate Mills Portfolio: Brand Contract
@@ -567,7 +569,7 @@ Rules for using it:
 
 | Class | Use |
 | --- | --- |
-| `.tabs` | the row; role="tablist" |
+| `.tabs` | the row; role="tablist"; always pair it with a size below |
 | `.tabs--lg` | display-face tabs that head a whole view |
 | `.tabs--compact` | mono caption tabs inside a card, each with its own underline |
 | `.tab` | one tab: a <button type="button" role="tab"> |
@@ -617,7 +619,8 @@ Material.
 - Neutral off-white canvas (`{colors.bg}`); pure white is the card surface (`{colors.surface}`), never
   the page. Ink is a cool near-black (`{colors.text-primary}`), not pure black.
 - One accent, one lime (`{colors.brand-lime}`), used scarcely. Never a section fill or body text.
-- Borders over shadows. Shadows are rare and reserved for overlays.
+- Borders over shadows. There is no shadow scale; a scrim, not a shadow, separates an overlay (see
+  "Depth and elevation").
 - Display type is Anton, tight tracking. Anton draws one weight (400) and no italic, and font
   synthesis is off, so a rule asking for 600 or 800 renders the real 400. Never ask this face for a
   bold or an italic it does not have, and never italicise a whole heading.
@@ -646,7 +649,7 @@ On the off-white canvas raw lime composites to roughly 1.06:1 and fails WCAG out
 
 **The theme-aware accent.** `{colors.accent}` is the one interactive role that follows the theme: it
 resolves to ink on light and to lime on dark. Anything that signals an active or selected state
-(current nav item, pressed toggle) uses `accent`, never raw lime, so it
+(a selected compact tab, a focused carousel arrow) uses `accent`, never raw lime, so it
 stays legible on the light page. `{colors.border-brand}` is the deliberate exception: it stays fixed
 lime in both themes because it is a brand-identity outline, not a state signal.
 
@@ -688,8 +691,8 @@ through the semantic names.
 - **Buttons** are full pills, Work Sans semibold at 14px, padding 10px/18px, default height 44px. The
   primary button is a lime fill with ink label; on hover it inverts to an ink fill with a lime label.
   The secondary button is transparent with a `{colors.border}` outline (a stronger grey in dark) and
-  on hover takes the primary's resting look: a lime fill with an ink label. In a form row the field
-  takes the spare width and the button keeps its own.
+  on hover takes the primary's resting look: a lime fill with an ink label. A button SHOULD keep its
+  own width: in a form row the field takes the spare width.
 - **Icon button** is the one canonical circle: a `{colors.border}` hairline ring,
   `{colors.text-primary}` glyph, 44px, `{rounded.full}`, filling lime on hover. Never a pill with a
   label.
@@ -735,10 +738,10 @@ through the semantic names.
   position in a carousel is its dots, never a badge or a number. A badge is read-only and never
   interactive; its dot stays lime in both themes but colour is never the only signal, every status
   also carries a word.
-- **Carousel nav** sits below the cards: dots bottom left, two round arrows bottom right, with no
-  progress bar and no count. One dot per card, 8px in `{colors.text-primary}` at 30% alpha; the
-  current one fills and stretches to 24px. The arrows are `{structure.touch-target-min}` circles in
-  `{colors.text-primary}` at 12% alpha.
+- **Carousel nav** sits below the cards: dots bottom left, two round arrows bottom right, and it MUST
+  NOT add a progress bar or a count. One dot per card, an 8px hairline ring; the current one fills
+  with `{colors.text-primary}` and stretches to 24px. The arrows are `{structure.touch-target-min}`
+  circles with a 1px `{colors.border-strong}` outline that fill `{colors.accent}` on hover and focus.
 - **Footer** is a fixed lime slab with ink text, lime in both themes.
 - **Links** are underlined, `{colors.link}` (ink on light, lime on dark). External links open a new
   tab, set `rel`, and carry a trailing up-right arrow glyph plus a screen-reader cue.
@@ -760,6 +763,57 @@ through the semantic names.
   <i class="icon-size-xs" data-lucide="arrow-up-right" aria-hidden="true"></i>
 </a>
 ```
+
+## Keyboard and focus
+
+The published CSS draws every state; the keys come from native HTML or from your own script. Every
+line here is a MUST unless it says SHOULD. Each component's full keyboard table, rules and levels
+live in its page: https://github.com/n8mills-UI/nate-mills-design-system/tree/main/components
+
+- **Focus.** Every focusable control shows `{focus.outline}` on keyboard focus; never remove it
+  without a replacement.
+- **Buttons.** Enter and Space activate a `<button>`. Enter follows an `<a class="btn">`, and Space
+  scrolls the page there.
+- **Button focus.** Keyboard focus shows the hover fill plus the ring: primary inverts to ink,
+  secondary and icon fill lime. A `<button disabled>` dims and leaves the Tab order.
+- **Icon button.** Give every `.btn--icon` an `aria-label`; its glyph is `aria-hidden`, so the label
+  is its only name.
+- **Header icons.** natemills.me's header draws its icon buttons bare at 36px over a 44px hit area,
+  with a grey wash on hover and focus. That is a header exception, not the component.
+- **Links.** Enter follows a link; Space scrolls the page and does not.
+- **Tabs.** Tab lands on the chosen tab, then moves on to its panel; the other tabs carry
+  `tabindex="-1"`. Left and Right arrow move to and show the previous or next tab, wrapping at the
+  ends, and Home and End go to the first and last.
+- **Carousel nav: Tab.** Tab reaches the track while it can scroll (a labelled region), then the
+  back and forward arrows. Each arrow is a `<button>` with an `aria-label`.
+- **Carousel nav: keys.** Left and Right arrow step one card while focus is in the track, but not
+  inside a text field, tab list or slider there. Enter or Space on an arrow steps one card.
+- **Carousel nav: ends.** At the first card the back arrow is disabled and dimmed, never hidden, and
+  focus moves to the forward arrow first. At the last card the forward arrow rewinds to the first
+  and renames itself ("Back to the first project").
+- **Carousel nav: dots.** The dots are `aria-hidden` and never Tab stops. A polite live region says
+  the position instead ("Project 3 of 6"), and your script supplies all of this.
+- **Nav links.** Plain `<a>` links in a `<nav>` with an `aria-label`; the current one carries
+  `aria-current="location"`.
+- **Phone menu.** A menu `<button>` with `aria-expanded` and `aria-controls` opens the drawer, and
+  the page behind goes `inert`. Escape closes it and focus returns to the menu button, unless a
+  same-page link was chosen, where focus stays at the jump.
+- **Drop-down.** A drop-down beside a nav link (natemills.me's Work arrow) opens on Enter, takes Tab
+  into its links, and closes on Escape with focus back on its button.
+- **Hover labels.** A label on an icon button also shows on keyboard focus. Escape hides it, and
+  focus never moves.
+- **Theme toggle.** One `<button type="button" class="btn btn--icon" aria-label="Toggle dark mode">`
+  with `aria-pressed` set to whether dark is on. Enter or Space flips `data-theme` on `<html>`, focus
+  stays on the button, and the glyph is a moon in light and a sun in dark.
+
+**Combinations that must not exist** (the first three are checked by `component-rules-lint.mjs`):
+
+- MUST NOT put two variants or two sizes on one `.btn`; the rules tie. `.btn--primary` with
+  `.btn--icon` loses its lime fill at rest.
+- MUST NOT disable a link with a class while it keeps its `href`: CSS cannot stop Enter. Drop the
+  `href`, and add `role="link"` and `aria-disabled="true"`.
+- MUST NOT use `.tabs` without `.tabs--lg` or `.tabs--compact`; alone it has no tab look.
+- MUST NOT add a progress bar or an "N / total" count beside carousel dots; the dots already show it.
 
 ## Layout principles
 
@@ -801,7 +855,7 @@ Each rule carries its reason, so a rule whose reason no longer holds can be argu
 inherited. A rule that rests on a house choice rather than a standard says so.
 
 Do:
-- Do keep the lime scarce. If two primary buttons would appear in one viewport, make one secondary.
+- Do keep the lime scarce. A viewport MUST NOT show two primary buttons; make one secondary.
   Because: lime is the accent, never the wallpaper; the page stands against portfolios that scatter
   colour, and an accent used everywhere stops marking anything.
 - Do build hierarchy from weight and scale. Because: the other lever, opacity, quietly drops text
@@ -934,8 +988,8 @@ Reference breakpoints, each a token: mobile 375px (`--bp-mobile`), tablet 768px 
 read a custom property, so the CSS writes the number and the token records it.
 
 - Type is fluid via `clamp()` and capped, so headings grow on wider screens and stop; they never balloon.
-- At and below 768px, section-level primary CTAs go full-width and centre for a thumb-friendly tap
-  target; inline buttons inside paragraphs stay auto-width.
+- A `.btn` SHOULD NOT span full width. natemills.me's own section CTAs go full width at and below
+  768px, but that is site code, not part of the published button.
 - Dense value tables tighten below ~640px but never drop a column and never shrink labels below 11px (`--text-label`).
 - Touch targets meet 44px (`--touch-target-min`). The dense `.btn--sm` is 32px (`--btn-sm`) with no larger tap area around it, which still
   clears the WCAG 2.5.8 AA 24px minimum; nothing goes below 24px.
@@ -955,7 +1009,7 @@ When building a new page or prototype with this system:
 4. For any active or selected state use `{colors.accent}` (theme-aware), not raw lime, so it survives
    the light theme.
 5. Build hierarchy from scale, not opacity. Anton ships one weight (400), so display size does the work; body runs 400 to 600.
-6. Use hairline borders for separation; reach for a shadow only on an overlay or lightbox.
+6. Use hairline borders for separation. Never add a drop shadow; a scrim separates an overlay or lightbox.
 7. Support both themes: the dark accent is intentionally the lime, and the dark treatment for a dark
    surface is charcoal with lime text, never lime wallpaper.
 8. Hold WCAG 2.2 AA in both themes: 4.5:1 for body text, 3:1 for non-text and large text, visible

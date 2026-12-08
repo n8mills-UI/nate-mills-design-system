@@ -108,7 +108,7 @@ Rules for using it:
 
 | Class | Use |
 | --- | --- |
-| `.tabs` | the row; role="tablist" |
+| `.tabs` | the row; role="tablist"; always pair it with a size below |
 | `.tabs--lg` | display-face tabs that head a whole view |
 | `.tabs--compact` | mono caption tabs inside a card, each with its own underline |
 | `.tab` | one tab: a <button type="button" role="tab"> |
@@ -158,7 +158,8 @@ Material.
 - Neutral off-white canvas (`{colors.bg}`); pure white is the card surface (`{colors.surface}`), never
   the page. Ink is a cool near-black (`{colors.text-primary}`), not pure black.
 - One accent, one lime (`{colors.brand-lime}`), used scarcely. Never a section fill or body text.
-- Borders over shadows. Shadows are rare and reserved for overlays.
+- Borders over shadows. There is no shadow scale; a scrim, not a shadow, separates an overlay (see
+  "Depth and elevation").
 - Display type is Anton, tight tracking. Anton draws one weight (400) and no italic, and font
   synthesis is off, so a rule asking for 600 or 800 renders the real 400. Never ask this face for a
   bold or an italic it does not have, and never italicise a whole heading.

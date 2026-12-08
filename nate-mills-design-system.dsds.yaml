@@ -302,6 +302,26 @@ entries:
             tags:
               - "rule"
           - id: "rule-6"
+            statement: "Put two variants or two sizes on one `.btn`."
+            level: "must-not"
+            checkedBy: "automated"
+            checks:
+              - href: "./foundations/checks.md#component-rules-lint"
+                rel: "lint-rule"
+                role: "Component-rules lint"
+            tags:
+              - "rule"
+          - id: "rule-7"
+            statement: "Disable a link by removing its `href` and adding `role=\"link\"` and `aria-disabled=\"true\"`; a class alone cannot stop Enter."
+            level: "must"
+            checkedBy: "automated"
+            checks:
+              - href: "./foundations/checks.md#component-rules-lint"
+                rel: "lint-rule"
+                role: "Component-rules lint"
+            tags:
+              - "rule"
+          - id: "rule-8"
             statement: "Put `.btn--primary` on a lime surface."
             level: "must-not"
             checkedBy: "manual"
@@ -311,7 +331,7 @@ entries:
                 role: "Lime-surface review"
             tags:
               - "rule"
-          - id: "rule-7"
+          - id: "rule-9"
             statement: "Reach for `.btn--sm` sparingly; it is for dense toolbars, not a default."
             level: "should"
             checkedBy: "manual"
@@ -1390,6 +1410,16 @@ entries:
             tags:
               - "rule"
           - id: "rule-4"
+            statement: "Put one size, `.tabs--lg` or `.tabs--compact`, on every `.tabs` row."
+            level: "must"
+            checkedBy: "automated"
+            checks:
+              - href: "./foundations/checks.md#component-rules-lint"
+                rel: "lint-rule"
+                role: "Component-rules lint"
+            tags:
+              - "rule"
+          - id: "rule-5"
             statement: "Use tabs to pick a carousel slide or switch a view mode."
             level: "must-not"
             checkedBy: "manual"
@@ -1404,6 +1434,10 @@ entries:
         framing: "how-to-use"
         items:
           - statement: "`.tabs--lg` with `.tabs--compact`: A row takes one size."
+            level: "must-not"
+            tags:
+              - "invalid-combination"
+          - statement: "`.tabs` with no size: The base class has no tab look of its own."
             level: "must-not"
             tags:
               - "invalid-combination"

@@ -13,8 +13,8 @@ Reference breakpoints, each a token: mobile 375px (`--bp-mobile`), tablet 768px 
 read a custom property, so the CSS writes the number and the token records it.
 
 - Type is fluid via `clamp()` and capped, so headings grow on wider screens and stop; they never balloon.
-- At and below 768px, section-level primary CTAs go full-width and centre for a thumb-friendly tap
-  target; inline buttons inside paragraphs stay auto-width.
+- A `.btn` SHOULD NOT span full width. natemills.me's own section CTAs go full width at and below
+  768px, but that is site code, not part of the published button.
 - Dense value tables tighten below ~640px but never drop a column and never shrink labels below 11px (`--text-label`).
 - Touch targets meet 44px (`--touch-target-min`). The dense `.btn--sm` is 32px (`--btn-sm`) with no larger tap area around it, which still
   clears the WCAG 2.5.8 AA 24px minimum; nothing goes below 24px.

@@ -113,6 +113,8 @@ These are the native keys of `<button>` and `<a>`, so they work with no script; 
 | MUST | Keep the label and glyph readable on hover, focus and press: 4.5:1 for text, 3:1 for an icon. | [Automated: State-contrast gate](../foundations/checks.md#state-contrast-gate) |
 | MUST | Give every `.btn--icon` an `aria-label`. | [Automated: axe accessibility scan](../foundations/checks.md#axe-accessibility-scan) |
 | MUST | Give a button that leaves the site `target="_blank"`, `rel="noopener noreferrer"`, a trailing `arrow-up-right` glyph and an "opens in a new tab" cue. | [Automated: External-link lint](../foundations/checks.md#external-link-lint) |
+| MUST NOT | Put two variants or two sizes on one `.btn`. | [Automated: Component-rules lint](../foundations/checks.md#component-rules-lint) |
+| MUST | Disable a link by removing its `href` and adding `role="link"` and `aria-disabled="true"`; a class alone cannot stop Enter. | [Automated: Component-rules lint](../foundations/checks.md#component-rules-lint) |
 | MUST NOT | Put `.btn--primary` on a lime surface. | [Manual: Lime-surface review](../foundations/checks.md#lime-surface-review) |
 | SHOULD | Reach for `.btn--sm` sparingly; it is for dense toolbars, not a default. | [Manual: Dense-button review](../foundations/checks.md#dense-button-review) |
 
@@ -148,8 +150,8 @@ Automated checks run on natemills.me before every publish; the scripts live in t
 - **Buttons** are full pills, Work Sans semibold at 14px, padding 10px/18px, default height 44px. The
   primary button is a lime fill with ink label; on hover it inverts to an ink fill with a lime label.
   The secondary button is transparent with a `{colors.border}` outline (a stronger grey in dark) and
-  on hover takes the primary's resting look: a lime fill with an ink label. In a form row the field
-  takes the spare width and the button keeps its own.
+  on hover takes the primary's resting look: a lime fill with an ink label. A button SHOULD keep its
+  own width: in a form row the field takes the spare width.
 - **Icon button** is the one canonical circle: a `{colors.border}` hairline ring,
   `{colors.text-primary}` glyph, 44px, `{rounded.full}`, filling lime on hover. Never a pill with a
   label.

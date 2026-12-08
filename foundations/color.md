@@ -29,7 +29,7 @@ On the off-white canvas raw lime composites to roughly 1.06:1 and fails WCAG out
 
 **The theme-aware accent.** `{colors.accent}` is the one interactive role that follows the theme: it
 resolves to ink on light and to lime on dark. Anything that signals an active or selected state
-(current nav item, pressed toggle) uses `accent`, never raw lime, so it
+(a selected compact tab, a focused carousel arrow) uses `accent`, never raw lime, so it
 stays legible on the light page. `{colors.border-brand}` is the deliberate exception: it stays fixed
 lime in both themes because it is a brand-identity outline, not a state signal.
 

@@ -936,7 +936,7 @@
         {
           "name": "tabs",
           "kind": "base",
-          "note": "the row; role=\"tablist\"",
+          "note": "the row; role=\"tablist\"; always pair it with a size below",
           "selectors": [
             ".tabs"
           ],

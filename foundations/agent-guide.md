@@ -53,3 +53,11 @@ When building a new page or prototype with this system:
   compliance claim: it is not a conformance standard. Do not cite an APCA score as proof.
 - The token source is DTCG-format. DTCG is a W3C Community Group format, not a W3C Recommendation,
   so "DTCG-format" is the accurate claim and "fully spec-compliant" would not be.
+
+## Values
+
+The tokens this page names, as data from tokens.json: write `var(--name)`, never the raw value. Every token: [Tokens](tokens.md).
+
+| Token | Value | What it is for |
+|---|---|---|
+| `--touch-target-min` | `44px` | Minimum size of a tappable control such as a button or icon button (44px, WCAG 2.5.5). The AA floor for small carousel dots is touch-target-dot (24px). |

@@ -168,3 +168,18 @@ Material.
 - Token names match the scale: words for small fixed sets (`--radius-sm`), numbers for open ramps
   (`--space-400`, `--neutral-850`), intent for roles (`--color-text-primary`). Name a new token the
   same way.
+
+## Values
+
+The tokens this page names, as data from tokens.json: write `var(--name)`, never the raw value. Every token: [Tokens](tokens.md).
+
+| Token | Value | What it is for |
+|---|---|---|
+| `--touch-target-min` | `44px` | Minimum size of a tappable control such as a button or icon button (44px, WCAG 2.5.5). The AA floor for small carousel dots is touch-target-dot (24px). |
+| `--btn-sm` | `32px` | Compact: dense cards, toolbars, filters. Clears the WCAG 2.5.8 AA 24px target minimum. |
+| `--btn-md` | `44px` | Default. Most CTAs. |
+| `--btn-lg` | `52px` | Hero CTAs and primary conversion actions. |
+| `--card-pad-compact` | `16px` | Compact card-padding tier (16px). Dense content tiles: credential cards, health-check tiles, inner controls. |
+| `--card-pad-standard` | `24px` | Standard card-padding tier (24px). The default content-card inset; matches the base .card. |
+| `--card-pad-spacious` | `32px` | Spacious card-padding tier (32px). Large feature, award, and full-testimonial cards (often the desktop step up from standard). |
+| `--border-hairline` | `1px solid var(--color-border)` | Default 1px hairline border; reads --color-border so it follows the theme. The standard card edge and divider. |

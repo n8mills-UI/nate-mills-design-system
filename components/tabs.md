@@ -86,7 +86,7 @@ The published CSS draws the tabs; the behaviour comes from the script that drive
 |---|---|---|
 | MUST | Mark the row `role="tablist"` with an `aria-label`, each tab `role="tab"` with `aria-selected`, and each panel `role="tabpanel"`. | [Automated: Tab walk: keyboard](../foundations/checks.md#tab-walk-keyboard) |
 | MUST | Keep one Tab stop on the row and move between tabs with the arrow keys. | [Automated: Tab walk: keyboard](../foundations/checks.md#tab-walk-keyboard) |
-| MUST | Make each tab a `<button type="button">`. | [Manual: Tabs review](../foundations/checks.md#tabs-review) |
+| MUST | Make each tab a `<button type="button">`. | [Automated: Component-rules lint](../foundations/checks.md#component-rules-lint) |
 | MUST NOT | Use tabs to pick a carousel slide or switch a view mode. | [Manual: Tabs review](../foundations/checks.md#tabs-review) |
 
 Automated checks run on natemills.me before every publish; the scripts live in the private source repository.

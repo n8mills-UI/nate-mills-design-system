@@ -79,9 +79,9 @@ The browser supplies every key: the CSS only draws the slider.
 
 | Level | Rule | Checked by |
 |---|---|---|
-| MUST | Name every slider with a `<label>`. | [Manual: Range slider review](../foundations/checks.md#range-slider-review) |
-| MUST | Keep the 44px hit area, so the target stays at 44px. | [Manual: Range slider review](../foundations/checks.md#range-slider-review) |
-| MUST | Show a visible focus ring when the slider has keyboard focus. | [Manual: Range slider review](../foundations/checks.md#range-slider-review) |
+| MUST | Name every slider with a `<label>`. | [Automated: Component-rules lint](../foundations/checks.md#component-rules-lint) |
+| MUST | Keep the 44px hit area, so the target stays at 44px. | [Automated: Component-rules lint](../foundations/checks.md#component-rules-lint) |
+| MUST | Show a visible focus ring when the slider has keyboard focus. | [Automated: Tab walk: focus ring](../foundations/checks.md#tab-walk-focus-ring) |
 
 Automated checks run on natemills.me before every publish; the scripts live in the private source repository.
 

@@ -22,7 +22,7 @@ Part of the [Nate Mills Design System](../README.md). Every rule on a [component
 - **What it checks:** Part of the Tab walk. Presses Tab to every control in a real browser, in both themes, and compares the pixels at rest and focused. It fails if no ring appears, or if the ring is under 3:1 against what is behind it.
 - **WCAG:** 2.4.7 Focus Visible, AA; 1.4.11 Non-text Contrast, AA
 - **When it runs:** Every deploy.
-- **Rules it checks:** [Button](../components/button.md#rules), [Card](../components/card.md#rules), [Link](../components/link.md#rules)
+- **Rules it checks:** [Button](../components/button.md#rules), [Card](../components/card.md#rules), [Link](../components/link.md#rules), [Range slider](../components/range-slider.md#rules)
 
 ### State-contrast gate
 
@@ -103,7 +103,7 @@ Part of the [Nate Mills Design System](../README.md). Every rule on a [component
 - **What it checks:** Reads every component in the site's pages and in the html examples these docs publish, and components.css, and fails when one of the rules below is broken. Each rule fails on a planted break before it is trusted.
 - **WCAG:** 1.1.1 Non-text Content, A; 1.4.1 Use of Color, A; 2.1.1 Keyboard, A; 2.3.3 Animation from Interactions, AAA; house rules
 - **When it runs:** Every pull request and every deploy.
-- **Rules it checks:** [Card](../components/card.md#rules), [Loading card](../components/loading-card.md#rules), [Chip](../components/chip.md#rules), [Badge](../components/badge.md#rules), [Section heading](../components/section-heading.md#rules), [Link](../components/link.md#rules)
+- **Rules it checks:** [Card](../components/card.md#rules), [Loading card](../components/loading-card.md#rules), [Chip](../components/chip.md#rules), [Badge](../components/badge.md#rules), [Section heading](../components/section-heading.md#rules), [Link](../components/link.md#rules), [Tabs](../components/tabs.md#rules), [Range slider](../components/range-slider.md#rules)
 
 - No `.chip` is a link or a button, or carries a tabindex or a click handler.
 - Every glyph inside a `.chip` carries `aria-hidden="true"`.
@@ -114,7 +114,10 @@ Part of the [Nate Mills Design System](../README.md). Every rule on a [component
 - Every `.card--loading` holds at least one `.card-skel` bar and a `.sr-only` line.
 - No `.section-title` ends in a typed full stop; the CSS draws the brand period.
 - The glyph inside every `.link-underline--icon` carries `.icon-size-xs`.
+- Every `.uw-range` is an `<input type="range">` with an `id` that a `<label for>` in the same page names.
+- Every `.tab` is a `<button type="button">`.
 - components.css stops the `.card-skel` shimmer under `prefers-reduced-motion: reduce`.
+- components.css sets every `.uw-range` to `height: var(--touch-target-min)`, and no later `.uw-range` rule changes it.
 
 ## Manual
 
@@ -161,7 +164,7 @@ Part of the [Nate Mills Design System](../README.md). Every rule on a [component
 ### Tabs review
 
 - **Kind:** Manual
-- **What it checks:** In the pull request, open every new tab row. Confirm each tab is a `<button type="button">` and that the row swaps panels in place rather than picking a carousel slide or a view mode. The Tab walk checks the keys.
+- **What it checks:** In the pull request, open every new tab row. Confirm the row swaps panels in place rather than picking a carousel slide or a view mode. The Tab walk checks the keys, and the Component-rules lint checks each tab is a `<button type="button">`.
 - **WCAG:** 2.1.1 Keyboard, A; 4.1.2 Name, Role, Value, A
 - **When it runs:** Every pull request that adds or changes a tab row, by hand.
 - **Rules it checks:** [Tabs](../components/tabs.md#rules)
@@ -173,14 +176,6 @@ Part of the [Nate Mills Design System](../README.md). Every rule on a [component
 - **WCAG:** 1.3.1 Info and Relationships, A
 - **When it runs:** Every pull request that adds screen-reader text, by hand.
 - **Rules it checks:** [Screen-reader text](accessibility.md#screen-reader-text)
-
-### Range slider review
-
-- **Kind:** Manual
-- **What it checks:** In the pull request, open every new range slider. Confirm it has a `<label>`, keeps the full 44px height, shows a focus ring when tabbed to, and moves with the arrow keys. The USWDS test page behind the design passed all 12 of its manual checks.
-- **WCAG:** 1.4.11 Non-text Contrast, AA; 2.1.1 Keyboard, A; 2.4.7 Focus Visible, AA; 4.1.2 Name, Role, Value, A
-- **When it runs:** Every pull request that adds or changes a range slider, by hand.
-- **Rules it checks:** [Range slider](../components/range-slider.md#rules)
 
 ## Values
 

@@ -75,7 +75,7 @@ Part of the [Nate Mills Design System](../README.md). The system is authored to 
 |---|---|---|
 | MUST | Mark the row `role="tablist"` with an `aria-label`, each tab `role="tab"` with `aria-selected`, and each panel `role="tabpanel"`. | [Automated: Tab walk: keyboard](checks.md#tab-walk-keyboard) |
 | MUST | Keep one Tab stop on the row and move between tabs with the arrow keys. | [Automated: Tab walk: keyboard](checks.md#tab-walk-keyboard) |
-| MUST | Make each tab a `<button type="button">`. | [Manual: Tabs review](checks.md#tabs-review) |
+| MUST | Make each tab a `<button type="button">`. | [Automated: Component-rules lint](checks.md#component-rules-lint) |
 | MUST NOT | Use tabs to pick a carousel slide or switch a view mode. | [Manual: Tabs review](checks.md#tabs-review) |
 
 ### [Carousel navigation](../components/carousel-navigation.md)
@@ -99,9 +99,9 @@ Part of the [Nate Mills Design System](../README.md). The system is authored to 
 
 | Level | Rule | Checked by |
 |---|---|---|
-| MUST | Name every slider with a `<label>`. | [Manual: Range slider review](checks.md#range-slider-review) |
-| MUST | Keep the 44px hit area, so the target stays at 44px. | [Manual: Range slider review](checks.md#range-slider-review) |
-| MUST | Show a visible focus ring when the slider has keyboard focus. | [Manual: Range slider review](checks.md#range-slider-review) |
+| MUST | Name every slider with a `<label>`. | [Automated: Component-rules lint](checks.md#component-rules-lint) |
+| MUST | Keep the 44px hit area, so the target stays at 44px. | [Automated: Component-rules lint](checks.md#component-rules-lint) |
+| MUST | Show a visible focus ring when the slider has keyboard focus. | [Automated: Tab walk: focus ring](checks.md#tab-walk-focus-ring) |
 
 Automated checks run on natemills.me before every publish; the scripts live in the private source repository.
 

@@ -3,7 +3,7 @@
 # tokens.json by tokens/designmd.mjs and drift-gated on deploy. Do not hand-edit between the
 # `# DESIGN:*:start` / `# DESIGN:*:end` markers; edit tokens.json and regenerate. The prose, the
 # component recipe map, and everything outside the markers is hand-authored.
-version: 4.0.1
+version: 4.1.0
 name: Nate Mills Portfolio
 description: >
   Design, build, or substantially improve any page, prototype, or document that has to look like it

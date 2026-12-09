@@ -1,6 +1,6 @@
 {
   "name": "@n8mills/design-tokens",
-  "version": "4.0.1",
+  "version": "4.1.0",
   "description": "The design tokens and components my site natemills.me runs on, in DTCG format, built to CSS and typed JS, WCAG 2.2 AA in both themes.",
   "license": "MIT",
   "author": "Nate Mills <mail@natemills.me> (https://natemills.me)",

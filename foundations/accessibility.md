@@ -114,14 +114,14 @@ Automated checks run on natemills.me before every publish; the scripts live in t
 |---|---|
 | [Button](../components/button.md) | Tab; Shift + Tab; Enter; Space |
 | [Card](../components/card.md) | Tab (interactive card); Tab (card that opens in place); Tab (static card); Enter; Space |
-| [Loading card](../components/loading-card.md) | Not focusable. Tab; Enter, Space; Down arrow in a screen reader's browse mode (VoiceOver: VO + Right arrow) |
-| [Chip](../components/chip.md) | Not focusable. Tab; Enter, Space; Down arrow in a screen reader's browse mode (VoiceOver: VO + Right arrow) |
-| [Badge](../components/badge.md) | Not focusable. Tab; Enter, Space; Down arrow in a screen reader's browse mode (VoiceOver: VO + Right arrow) |
-| [Section heading](../components/section-heading.md) | Not focusable. Tab; Enter, Space; H in a screen reader's browse mode (VoiceOver: VO + Command + H); 2 or 3 in browse mode (NVDA, JAWS); Down arrow in a screen reader's browse mode (VoiceOver: VO + Right arrow) |
+| [Loading card](../components/loading-card.md) | Not focusable; reached with Down arrow in a screen reader's browse mode (VoiceOver: VO + Right arrow) |
+| [Chip](../components/chip.md) | Not focusable; reached with Down arrow in a screen reader's browse mode (VoiceOver: VO + Right arrow) |
+| [Badge](../components/badge.md) | Not focusable; reached with Down arrow in a screen reader's browse mode (VoiceOver: VO + Right arrow) |
+| [Section heading](../components/section-heading.md) | Not focusable; reached with H in a screen reader's browse mode (VoiceOver: VO + Command + H); 2 or 3 in browse mode (NVDA, JAWS); Down arrow in a screen reader's browse mode (VoiceOver: VO + Right arrow) |
 | [Link](../components/link.md) | Tab; Shift + Tab; Enter; Space |
 | [Tabs](../components/tabs.md) | Tab; Left arrow, Right arrow; Home, End |
 | [Carousel navigation](../components/carousel-navigation.md) | Tab; Enter or Space; Left arrow, Right arrow; Enter on the forward arrow at the last card |
-| [Avatar](../components/avatar.md) | Not focusable. Enter, Space; Tab; Enter; G in a screen reader's browse mode (VoiceOver: VO + Command + G) |
+| [Avatar](../components/avatar.md) | Not focusable; reached with G in a screen reader's browse mode (VoiceOver: VO + Command + G) |
 | [Range slider](../components/range-slider.md) | Tab; Left arrow, Down arrow; Right arrow, Up arrow; Home, End; Page Up, Page Down |
 
 ## Helper classes

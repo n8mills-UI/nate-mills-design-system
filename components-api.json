@@ -123,7 +123,7 @@
         {
           "name": "btn--secondary",
           "kind": "modifier",
-          "note": "transparent, border-grey outline (stronger grey in dark); fills lime on hover",
+          "note": "transparent, control-grey outline (border-strong grey in dark); fills lime on hover",
           "selectors": [
             ".btn--secondary",
             ".btn--secondary:hover",

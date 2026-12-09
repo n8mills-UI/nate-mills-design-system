@@ -28,7 +28,7 @@ Tokens before components. fonts.css is required (self-hosted Anton and JetBrains
 7. Pick the surface first (`--color-bg`, `--color-surface`, `--color-surface-sunken`, or always-dark `--color-surface-inverse`), then its text: `--color-text-*` on light, `--color-on-ink-primary` or `-secondary` on a dark slab.
 8. Hairline borders separate (`--border-hairline`); a shadow is only for an overlay. No gradients on surfaces, no opacity for hierarchy.
 9. Both themes are first class. Build light, then check dark: `data-theme="dark"` on `<html>`.
-10. WCAG 2.2 AA in both themes: 4.5:1 body text, 3:1 large text and non-text, a visible focus ring. Default targets are 44px (`--touch-target-min`); the dense `.btn--sm` is 32px, still above AA's 24px minimum. An icon is decorative: give its control a text label or an `aria-label`.
+10. WCAG 2.2 AA in both themes: 4.5:1 body text, 3:1 large text and non-text, a visible focus ring. Targets are 44px (`--touch-target-min`); the dense `.btn--sm` is 32px, above AA's 24px. An icon is decorative: give its control a text label or `aria-label`.
 
 ## Slips in my agent test (October 2026, 15 builds)
 
@@ -101,7 +101,7 @@ Tokens before components. fonts.css is required (self-hosted Anton and JetBrains
 Values are in DESIGN.md; motion: tokens.json.
 
 <!-- AGENTS:names:start -->
-- **Colour (the same names in every theme):** `--brand-primary`, `--brand-primary-dim`, `--brand-primary-vivid`, `--brand-secondary`, `--brand-ink`, `--brand-gradient`, `--color-bg`, `--color-surface`, `--color-surface-sunken`, `--color-surface-inverse`, `--color-text-primary`, `--color-text-secondary`, `--color-text-tertiary`, `--color-border`, `--color-border-strong`, `--color-border-brand`, `--color-accent`, `--color-accent-hover`, `--color-on-accent`, `--color-focus-ring`, `--color-link`, `--color-link-hover`, `--color-on-ink-primary`, `--color-on-ink-secondary`, `--color-on-ink-muted`, `--color-on-ink-border`, `--color-overlay-soft`, `--color-overlay-base`, `--color-overlay-strong`
+- **Colour (the same names in every theme):** `--brand-primary`, `--brand-primary-dim`, `--brand-primary-vivid`, `--brand-secondary`, `--brand-ink`, `--brand-gradient`, `--color-bg`, `--color-surface`, `--color-surface-sunken`, `--color-surface-inverse`, `--color-text-primary`, `--color-text-secondary`, `--color-text-tertiary`, `--color-border`, `--color-border-strong`, `--color-border-control`, `--color-border-brand`, `--color-accent`, `--color-accent-hover`, `--color-on-accent`, `--color-focus-ring`, `--color-link`, `--color-link-hover`, `--color-on-ink-primary`, `--color-on-ink-secondary`, `--color-on-ink-muted`, `--color-on-ink-border`, `--color-overlay-soft`, `--color-overlay-base`, `--color-overlay-strong`
 - **Font families:** `--font-display`, `--font-body`, `--font-mono`
 - **Type styles (size, weight, line height, tracking):** `--display-hero`, `--display-weight`, `--line-display`, `--display-tight`, `--display-section`, `--weight-extrabold`, `--text-h1`, `--text-h2`, `--line-heading`, `--tracking-tight`, `--display-card-title`, `--display-stat-num`, `--display-intro`, `--weight-regular`, `--line-snug`, `--text-body`, `--line-body`, `--tracking-normal`, `--size-sm`, `--text-caption`, `--text-label`, `--weight-medium`, `--tracking-label`
 - **Radius:** `--radius-none`, `--radius-sm`, `--radius-md`, `--radius-lg`, `--radius-xl`, `--radius-full`

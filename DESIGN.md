@@ -39,6 +39,7 @@ colors:
   text-tertiary: "#67676f"                                                      # --color-text-tertiary
   border: "#e4e4e7"                                                             # --color-border
   border-strong: "#d4d4d8"                                                      # --color-border-strong (a colour; var(--border-strong) is the whole 1px border)
+  border-control: "#a1a1aa"                                                     # --color-border-control (the outline of transparent buttons)
   border-brand: "#d2ff37"                                                       # --color-border-brand (lime, fixed both themes)
   accent: "#1c1c1f"                                                             # --color-accent (theme-aware: ink light, lime dark)
   accent-hover: "#0a0a0b"                                                       # --color-accent-hover
@@ -240,7 +241,7 @@ components:
   button-secondary:
     backgroundColor: "transparent"
     textColor: "{colors.text-primary}"
-    border: "{structure.border-hairline} (a stronger grey in dark)"
+    border: "1px solid {colors.border-control}; 1px solid {colors.dark-border-strong} in dark"
     rounded: "{rounded.full}"
     padding: "10px 18px"
   button-secondary-hover:
@@ -249,7 +250,7 @@ components:
     border: "1px solid {colors.border-brand}"
   button-icon:
     shape: "circle, {rounded.full}"
-    border: "{structure.border-hairline} (a stronger grey in dark)"
+    border: "1px solid {colors.border-control}; 1px solid {colors.dark-border-strong} in dark"
     iconColor: "{colors.text-primary}"
     size: "{structure.touch-target-min}, glyph 16px"
     note: "The one canonical icon button. An icon-only button is never a pill with a label."
@@ -347,7 +348,7 @@ Rules for using it:
 | --- | --- |
 | `.btn` | base; always pair with a variant |
 | `.btn--primary` | lime fill, ink label; inverts on hover |
-| `.btn--secondary` | transparent, border-grey outline (stronger grey in dark); fills lime on hover |
+| `.btn--secondary` | transparent, control-grey outline (border-strong grey in dark); fills lime on hover |
 | `.btn--icon` | the one canonical icon button: 44px circle, never a labelled pill |
 | `.btn--sm` | 32px |
 | `.btn--md` | 44px like base, with tighter 8px / 16px padding |

@@ -180,7 +180,7 @@ button-primary-hover:
 button-secondary:
   backgroundColor: "transparent"
   textColor: "{colors.text-primary}"
-  border: "{structure.border-hairline} (a stronger grey in dark)"
+  border: "1px solid {colors.border-control}; 1px solid {colors.dark-border-strong} in dark"
   rounded: "{rounded.full}"
   padding: "10px 18px"
 button-secondary-hover:
@@ -189,7 +189,7 @@ button-secondary-hover:
   border: "1px solid {colors.border-brand}"
 button-icon:
   shape: "circle, {rounded.full}"
-  border: "{structure.border-hairline} (a stronger grey in dark)"
+  border: "1px solid {colors.border-control}; 1px solid {colors.dark-border-strong} in dark"
   iconColor: "{colors.text-primary}"
   size: "{structure.touch-target-min}, glyph 16px"
   note: "The one canonical icon button. An icon-only button is never a pill with a label."
@@ -201,7 +201,7 @@ button-icon:
 |---|---|---|---|
 | `.btn` | base | base; always pair with a variant | `--border-focus`, `--btn-focus-ring`, `--btn-font`, `--btn-font-size`, `--btn-font-weight`, `--btn-gap`, `--btn-glyph`, `--btn-pad-x`, `--btn-pad-y`, `--btn-radius`, `--btn-transition`, `--duration-expressive`, `--duration-fast`, `--ease-default`, `--ease-linear`, `--focus-ring-offset`, `--opacity-disabled`, `--touch-target-min` |
 | `.btn--primary` | modifier | lime fill, ink label; inverts on hover | `--brand-ink`, `--brand-primary-dim`, `--btn-primary-bg`, `--btn-primary-bg-hover`, `--btn-primary-border`, `--btn-primary-fg`, `--btn-primary-fg-hover` |
-| `.btn--secondary` | modifier | transparent, border-grey outline (stronger grey in dark); fills lime on hover | `--brand-primary-dim`, `--btn-primary-bg`, `--btn-primary-border`, `--btn-primary-fg`, `--btn-secondary-border`, `--btn-secondary-fg` |
+| `.btn--secondary` | modifier | transparent, control-grey outline (border-strong grey in dark); fills lime on hover | `--brand-primary-dim`, `--btn-primary-bg`, `--btn-primary-border`, `--btn-primary-fg`, `--btn-secondary-border`, `--btn-secondary-fg` |
 | `.btn--icon` | modifier | the one canonical icon button: 44px circle, never a labelled pill | `--brand-primary-dim`, `--btn-icon-border`, `--btn-icon-fg`, `--btn-lg`, `--btn-md`, `--btn-primary-bg`, `--btn-primary-border`, `--btn-primary-fg`, `--btn-radius`, `--btn-sm`, `--touch-target-min` |
 | `.btn--sm` | modifier | 32px | `--btn-glyph-sm`, `--btn-sm`, `--size-xs`, `--space-100`, `--space-300` |
 | `.btn--md` | modifier | 44px like base, with tighter 8px / 16px padding | `--btn-md`, `--size-sm`, `--space-200`, `--space-400` |

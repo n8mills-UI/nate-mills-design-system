@@ -51,7 +51,7 @@ Rules for using it:
 | --- | --- |
 | `.btn` | base; always pair with a variant |
 | `.btn--primary` | lime fill, ink label; inverts on hover |
-| `.btn--secondary` | transparent, border-grey outline (stronger grey in dark); fills lime on hover |
+| `.btn--secondary` | transparent, control-grey outline (border-strong grey in dark); fills lime on hover |
 | `.btn--icon` | the one canonical icon button: 44px circle, never a labelled pill |
 | `.btn--sm` | 32px |
 | `.btn--md` | 44px like base, with tighter 8px / 16px padding |

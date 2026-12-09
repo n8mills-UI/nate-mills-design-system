@@ -2013,6 +2013,14 @@ entries:
     source: "./tokens.json"
     metadata:
       group: "Colour"
+  - id: "color.border-control"
+    kind: "token"
+    name: "--color-border-control"
+    description: "Outline of an outlined control at rest (secondary and icon buttons). A soft edge, not a 3:1 boundary: the label or glyph names the control."
+    tokenType: "color"
+    source: "./tokens.json"
+    metadata:
+      group: "Colour"
   - id: "color.border-brand"
     kind: "token"
     name: "--color-border-brand"

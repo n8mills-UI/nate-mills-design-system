@@ -79,6 +79,7 @@ colors:
   text-tertiary: "#67676f"                                                      # --color-text-tertiary
   border: "#e4e4e7"                                                             # --color-border
   border-strong: "#d4d4d8"                                                      # --color-border-strong (a colour; var(--border-strong) is the whole 1px border)
+  border-control: "#a1a1aa"                                                     # --color-border-control (the outline of transparent buttons)
   border-brand: "#d2ff37"                                                       # --color-border-brand (lime, fixed both themes)
   accent: "#1c1c1f"                                                             # --color-accent (theme-aware: ink light, lime dark)
   accent-hover: "#0a0a0b"                                                       # --color-accent-hover

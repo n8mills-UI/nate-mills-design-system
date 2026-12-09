@@ -764,57 +764,6 @@ through the semantic names.
 </a>
 ```
 
-## Keyboard and focus
-
-The published CSS draws every state; the keys come from native HTML or from your own script. Every
-line here is a MUST unless it says SHOULD. Each component's full keyboard table, rules and levels
-live in its page: https://github.com/n8mills-UI/nate-mills-design-system/tree/main/components
-
-- **Focus.** Every focusable control shows `{focus.outline}` on keyboard focus; never remove it
-  without a replacement.
-- **Buttons.** Enter and Space activate a `<button>`. Enter follows an `<a class="btn">`, and Space
-  scrolls the page there.
-- **Button focus.** Keyboard focus shows the hover fill plus the ring: primary inverts to ink,
-  secondary and icon fill lime. A `<button disabled>` dims and leaves the Tab order.
-- **Icon button.** Give every `.btn--icon` an `aria-label`; its glyph is `aria-hidden`, so the label
-  is its only name.
-- **Header icons.** natemills.me's header draws its icon buttons bare at 36px over a 44px hit area,
-  with a grey wash on hover and focus. That is a header exception, not the component.
-- **Links.** Enter follows a link; Space scrolls the page and does not.
-- **Tabs.** Tab lands on the chosen tab, then moves on to its panel; the other tabs carry
-  `tabindex="-1"`. Left and Right arrow move to and show the previous or next tab, wrapping at the
-  ends, and Home and End go to the first and last.
-- **Carousel nav: Tab.** Tab reaches the track while it can scroll (a labelled region), then the
-  back and forward arrows. Each arrow is a `<button>` with an `aria-label`.
-- **Carousel nav: keys.** Left and Right arrow step one card while focus is in the track, but not
-  inside a text field, tab list or slider there. Enter or Space on an arrow steps one card.
-- **Carousel nav: ends.** At the first card the back arrow is disabled and dimmed, never hidden, and
-  focus moves to the forward arrow first. At the last card the forward arrow rewinds to the first
-  and renames itself ("Back to the first project").
-- **Carousel nav: dots.** The dots are `aria-hidden` and never Tab stops. A polite live region says
-  the position instead ("Project 3 of 6"), and your script supplies all of this.
-- **Nav links.** Plain `<a>` links in a `<nav>` with an `aria-label`; the current one carries
-  `aria-current="location"`.
-- **Phone menu.** A menu `<button>` with `aria-expanded` and `aria-controls` opens the drawer, and
-  the page behind goes `inert`. Escape closes it and focus returns to the menu button, unless a
-  same-page link was chosen, where focus stays at the jump.
-- **Drop-down.** A drop-down beside a nav link (natemills.me's Work arrow) opens on Enter, takes Tab
-  into its links, and closes on Escape with focus back on its button.
-- **Hover labels.** A label on an icon button also shows on keyboard focus. Escape hides it, and
-  focus never moves.
-- **Theme toggle.** One `<button type="button" class="btn btn--icon" aria-label="Toggle dark mode">`
-  with `aria-pressed` set to whether dark is on. Enter or Space flips `data-theme` on `<html>`, focus
-  stays on the button, and the glyph is a moon in light and a sun in dark.
-
-**Combinations that must not exist** (the first three are checked by `component-rules-lint.mjs`):
-
-- MUST NOT put two variants or two sizes on one `.btn`; the rules tie. `.btn--primary` with
-  `.btn--icon` loses its lime fill at rest.
-- MUST NOT disable a link with a class while it keeps its `href`: CSS cannot stop Enter. Drop the
-  `href`, and add `role="link"` and `aria-disabled="true"`.
-- MUST NOT use `.tabs` without `.tabs--lg` or `.tabs--compact`; alone it has no tab look.
-- MUST NOT add a progress bar or an "N / total" count beside carousel dots; the dots already show it.
-
 ## Layout principles
 
 - Content sits in a wide band that stays proportional on normal screens and caps at 1680px so

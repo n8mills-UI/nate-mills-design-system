@@ -20,9 +20,21 @@
    motion, the Orbit and Pill contact controls, and the section CTAs that go
    full width on phones) live at the top of portfolio/assets/sections.css
    (W62 C, 2026-10-25).
+
+   Doc markers (drift guard plan K1, 12 Dec 2026). Each block opens with a
+   comment line of its own: "doc-pair:" and the doc section that describes
+   it. "DESIGN.md recipe <name>" is a recipe under components: in
+   public-showcase/DESIGN.md (several names join with commas);
+   "design-system.md row <name>" is a Section 9 row, for a published block
+   with no recipe; " + " joins two sections; "none (why)" says there is no
+   doc section. A block runs to the next marker. portfolio/tokens/doc-pairs.mjs
+   reports a pull request that changes a block's code but not its doc
+   section, unless a commit message says "docs-ok:" and why. Comment and
+   blank lines never count as a change.
    ========================================================================= */
 
 
+/* doc-pair: DESIGN.md recipe button-primary, button-primary-hover, button-secondary, button-secondary-hover, button-icon */
 /* -----------------------------------------------------------------------------
    Button
    ---
@@ -395,6 +407,7 @@
 }
 
 
+/* doc-pair: DESIGN.md recipe card */
 /* -----------------------------------------------------------------------------
    Card
    ---
@@ -422,6 +435,7 @@
   --btn-focus-ring: var(--color-focus-ring);
 }
 
+/* doc-pair: DESIGN.md recipe card, card-dark */
 /* -----------------------------------------------------------------------------
    Card variants (W48)
    ---
@@ -552,6 +566,7 @@ a.card:focus-visible { text-decoration: none; }
 }
 
 
+/* doc-pair: DESIGN.md recipe chip */
 /* -----------------------------------------------------------------------------
    Chip / Tag
    ---
@@ -622,6 +637,7 @@ a.card:focus-visible { text-decoration: none; }
    :active went in the 2026-07-02 pressed-state pass; the :hover and its
    --chip-border-hover token went in DS AUDIT, 2026-10-20.) */
 
+/* doc-pair: DESIGN.md recipe badge */
 /* -----------------------------------------------------------------------------
    Badge — a read-only status or count pill. Not interactive (no hover/focus).
    ---
@@ -667,6 +683,7 @@ a.card:focus-visible { text-decoration: none; }
 }
 
 
+/* doc-pair: design-system.md row Avatar */
 /* -----------------------------------------------------------------------------
    Avatar
    ---
@@ -690,6 +707,7 @@ a.card:focus-visible { text-decoration: none; }
    2026-10-20). */
 
 
+/* doc-pair: design-system.md row Eyebrow + design-system.md row SectionHead */
 /* -----------------------------------------------------------------------------
    SectionHead + label
    ---
@@ -854,6 +872,7 @@ a.card:focus-visible { text-decoration: none; }
   margin: 0 0 var(--space-500);
 }
 
+/* doc-pair: design-system.md row Lede */
 /* -----------------------------------------------------------------------------
    Lede
    ---
@@ -899,6 +918,7 @@ a.card:focus-visible { text-decoration: none; }
    paragraph keeps that much clear at its end. */
 [data-lede="marker"] p { padding-inline-end: var(--space-300); }
 
+/* doc-pair: DESIGN.md recipe link + design-system.md row LinkUnderline */
 /* -----------------------------------------------------------------------------
    LinkUnderline
    ---
@@ -1003,6 +1023,7 @@ a.card:focus-visible { text-decoration: none; }
 }
 
 
+/* doc-pair: none (a helper class with no look of its own; its foundations page is generated) */
 /* -----------------------------------------------------------------------------
    Visually hidden (utility, not a component but used everywhere)
    ----------------------------------------------------------------------------- */
@@ -1015,6 +1036,7 @@ a.card:focus-visible { text-decoration: none; }
   white-space: nowrap;
 }
 
+/* doc-pair: design-system.md row Tabs */
 /* -----------------------------------------------------------------------------
    Tabs
    ---
@@ -1077,6 +1099,7 @@ a.card:focus-visible { text-decoration: none; }
   .tab[aria-selected="true"] { background: Highlight; color: HighlightText; }
 }
 
+/* doc-pair: DESIGN.md recipe carousel-nav + design-system.md heading Carousel navigation */
 /* ============================================================
    Mobile carousel component (.ds-carousel)
    Opt in by adding `ds-carousel` + `data-ds-carousel` to a grid
@@ -1161,6 +1184,7 @@ a.card:focus-visible { text-decoration: none; }
   .ds-carousel { scroll-behavior: auto; }
 }
 
+/* doc-pair: DESIGN.md recipe carousel-nav + design-system.md heading Carousel navigation */
 /* ============================================================
    Sideways strip (.ds-carousel--strip), 768px and up
    The Apple style strip (Nathan's final picks, 28 Oct 2026, chat CAROUSEL
@@ -1218,6 +1242,7 @@ a.card:focus-visible { text-decoration: none; }
   :where(.ds-carousel--strip) { --strip-gap: var(--space-500); }
 }
 
+/* doc-pair: DESIGN.md recipe carousel-nav + design-system.md heading Carousel navigation */
 /* ============================================================
    Carousel nav (.ds-carousel-nav)
    The one control under every carousel on the site, phones and strips
@@ -1361,6 +1386,7 @@ a.card:focus-visible { text-decoration: none; }
   .ds-carousel--strip + .ds-carousel-nav--full { display: flex; }
 }
 
+/* doc-pair: design-system.md row BottomBlurStrip + design-system.md heading Bottom blur strip */
 /* -----------------------------------------------------------------------------
    Bottom blur strip (.edge-fade)
    ---
@@ -1452,6 +1478,7 @@ body[data-footer-near] .edge-fade { opacity: 0; }
    inside an overflow:hidden parent instead of letting it be clipped.) */
 
 
+/* doc-pair: none (a cascade guard for border widths, not a component) */
 /* ---------------------------------------------------------------------------
    THIS BLOCK MUST STAY LAST IN THE FILE.
    It sets border-WIDTH only, at the same (0,1,0) specificity as the component
@@ -1465,6 +1492,7 @@ body[data-footer-near] .edge-fade { opacity: 0; }
    this file on 2026-10-25 with the other site components (W62 C): its own copy
    of this rule sits in sections.css after the last .sbtn rule.
    --------------------------------------------------------------------------- */
+/* doc-pair: none (a rendering fix for fractional pixel ratios, not a component) */
 /* ============================================================
    Fractional-DPR outline crispness (2026-07-02 review, group 2).
    On screens whose devicePixelRatio is fractional (Windows laptops at
@@ -1501,6 +1529,7 @@ body[data-footer-near] .edge-fade { opacity: 0; }
   }
 }
 
+/* doc-pair: design-system.md row MotionPauseControl + design-system.md heading Motion pause control */
 /* =========================================================================
    MotionPauseControl (.strip-motion-toggle), WCAG 2.2.2
    ---------------------------------------------------------------------------
@@ -1546,6 +1575,7 @@ body[data-footer-near] .edge-fade { opacity: 0; }
 }
 
 
+/* doc-pair: design-system.md row Range slider */
 /* -----------------------------------------------------------------------------
    Range slider
    ---
